@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<title>Windows'ta Bluetooth MIDI — iPhone'u MIDI kontrolcü olarak kullan | Midiboard</title>
+<meta name="description" content="Adım adım: iPhone'u Windows PC ile Bluetooth MIDI üzerinden eşleştir, ücretsiz Midiboard Bridge ve loopMIDI ile bağla, Gig Performer, Ableton Live, FL Studio ya da Reaper'ı telefondan çal.">
+<link rel="canonical" href="https://midiboard.bulatapps.com/tr/windows.html">
+<link rel="alternate" hreflang="en" href="https://midiboard.bulatapps.com/windows.html">
+<link rel="alternate" hreflang="tr" href="https://midiboard.bulatapps.com/tr/windows.html">
+<link rel="alternate" hreflang="x-default" href="https://midiboard.bulatapps.com/windows.html">
+<meta property="og:title" content="Windows'ta Bluetooth MIDI — iPhone'u MIDI kontrolcü olarak kullan">
+<meta property="og:description" content="Eşleştir, Midiboard Bridge ile bağlan, loopMIDI'den geçir, istediğin DAW'ı çal. Beş adım, beş dakika.">
+<meta property="og:image" content="https://midiboard.bulatapps.com/img/surface.jpg">
+<meta property="og:url" content="https://midiboard.bulatapps.com/tr/windows.html">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="apple-itunes-app" content="app-id=6801598625">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/svg+xml" href="../img/appicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "inLanguage": "tr",
+  "name": "Windows'ta iPhone'u Bluetooth MIDI kontrolcü olarak kullanmak",
+  "description": "Telefonu eşleştir, Midiboard Bridge ile bağla, loopMIDI sanal portuna aktar ve DAW'ında o portu seç.",
+  "tool": [{"@type": "HowToTool", "name": "Midiboard Bridge (ücretsiz, açık kaynak)"},
+           {"@type": "HowToTool", "name": "loopMIDI (ücretsiz)"},
+           {"@type": "HowToTool", "name": "iPhone için Midiboard"}],
+  "step": [
+    {"@type": "HowToStep", "name": "loopMIDI'yi kur", "text": "loopMIDI'yi Tobias Erichsen'in sitesinden indirip kur."},
+    {"@type": "HowToStep", "name": "Telefonu eşleştir", "text": "Midiboard'da Bluetooth bağlantı ekranını aç. Ardından PC'de Ayarlar, Bluetooth ve cihazlar, Cihaz ekle, Bluetooth yolunu izle ve telefonun adını seç."},
+    {"@type": "HowToStep", "name": "Midiboard Bridge'i indir", "text": "GitHub'daki Midiboard Bridge sürümler sayfasından zip'i indir, aç ve MidiboardBridge.exe'yi çalıştır."},
+    {"@type": "HowToStep", "name": "Telefonu seç ve portu oluştur", "text": "Midiboard Bridge'de telefonunu seç, port adını Midiboard olarak bırak, önce Port oluştur'a, sonra Bağlan'a bas."},
+    {"@type": "HowToStep", "name": "Portu DAW'ında seç", "text": "Gig Performer, Ableton Live, FL Studio ya da Reaper'da Midiboard portunu MIDI girişi olarak etkinleştir."}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="./">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="8"  y="8"  width="38" height="38" rx="10" fill="#e14cc4"/>
+        <rect x="54" y="8"  width="38" height="38" rx="10" fill="#f0a02c"/>
+        <rect x="8"  y="54" width="38" height="38" rx="10" fill="#33bff0"/>
+        <rect x="54" y="54" width="38" height="38" rx="10" fill="#2fdd9b"/>
+      </svg>
+      Midiboard
+    </a>
+    <nav>
+      <a href="./">Ana sayfa</a>
+      <a href="support.html">Destek</a>
+      <a class="lang" href="../windows.html" hreflang="en" lang="en" data-lang="en">English</a>
+      <a class="hub" href="https://bulatapps.com/tr/">bulatapps.com</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <h1>Windows'ta Bluetooth MIDI</h1>
+  <p class="updated">iPhone'unu Gig Performer, Ableton Live, FL Studio, Reaper ya da başka herhangi bir Windows
+    müzik yazılımı için kablosuz bir MIDI kontrolcü olarak kullan. Beş dakika, iki ücretsiz araç, sıfır kablo.</p>
+
+  <h2>Windows'ta neden iki ek parça gerekiyor?</h2>
+  <p>
+    Mac ya da iPad, bir Bluetooth MIDI cihazını doğrudan kabul eder. Windows cihazı eşleştirir ama müzik
+    yazılımlarına sıradan bir MIDI girişi olarak vermez; yani eşleştirdikten sonra DAW hâlâ hiçbir şey
+    görmez. Bu boşluğu iki küçük ücretsiz araç kapatır:
+  </p>
+  <ul>
+    <li><b>Midiboard Bridge</b> (ücretsiz, açık kaynak, bizim yaptığımız) telefona Bluetooth LE üzerinden
+      bağlanır ve çaldığın her şeyi sanal bir MIDI portuna aktarır. Bağlantı kurulana kadar denemeye devam
+      eder, bağlantı koparsa kendiliğinden yeniden bağlanır.</li>
+    <li><b>loopMIDI</b> (Tobias Erichsen'in aracı) o sanal MIDI portunu sağlar. Midiboard Bridge porta yazar,
+      DAW'ın da bir kablodan okur gibi oradan okur.</li>
+  </ul>
+  <p>Kurulum bittiğinde zincir şöyle görünür: <b>iPhone → Bluetooth → Midiboard Bridge → loopMIDI portu → DAW'ın</b>.</p>
+
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/safabulat/midiboard-bridge/releases/latest" rel="noopener">Windows için Midiboard Bridge'i indir</a></p>
+  <p>Gerekenler: Windows 10 (1803 ya da sonrası) ya da Windows 11, 64 bit ve Bluetooth LE. İndirdiğin dosya, içinde
+    tek bir <code>.exe</code> olan bir zip; kurulum programı yok.</p>
+
+  <h2>Kurulum</h2>
+  <ol>
+    <li><b>loopMIDI'yi kur.</b>
+      <a href="https://www.tobias-erichsen.de/software/loopmidi.html" rel="noopener">tobias-erichsen.de</a>
+      adresinden indirebilirsin. Bunu yalnızca bir kez yaparsın.</li>
+    <li><b>Telefonu eşleştir.</b> Midiboard'da <b>Bluetooth</b> bağlantı ekranını aç; orada görünen ad,
+      Windows'un listeleyeceği addır. PC'de <b>Ayarlar → Bluetooth ve cihazlar → Cihaz ekle → Bluetooth</b>
+      yolunu izle ve o adı seç.</li>
+    <li><b>Midiboard Bridge'i indir.</b>
+      <a href="https://github.com/safabulat/midiboard-bridge/releases/latest" rel="noopener">Sürümler sayfasından</a>
+      indir, zip'i aç ve <b>MidiboardBridge.exe</b>'yi çalıştır. Uygulama henüz kod imzalı olmadığı için Windows
+      <em>Windows bilgisayarınızı korudu</em> diyebilir. Bu durumda <b>Ek bilgi → Yine de çalıştır</b>'a tıkla.</li>
+    <li><b>Telefonu seç ve portu oluştur.</b> <b>Telefon</b> bölümünde telefonunu seç (Bluetooth MIDI destekleyen
+      cihazların yanında <em>(MIDI)</em> yazar). <b>Çıkış portu</b> bölümünde adı <em>Midiboard</em> olarak bırak
+      ve <b>Port oluştur</b>'a bas.</li>
+    <li><b>Bağlan.</b> <b>Bağlan</b>'a bas. Nokta yeşile döndüğünde telefon bağlanmıştır.
+      <em>Uygulama açılınca otomatik bağlan</em> kutusunu işaretlersen bir dahaki sefere bir çift tıklama yeter.
+      Pencereyi kapatınca Midiboard Bridge kapanmaz, sistem tepsisinde çalışmaya devam eder. Tamamen çıkmak için
+      tepsi simgesindeki <b>Çık</b>'ı kullan.</li>
+    <li><b>Portu yazılımında seç.</b> MIDI girişi olarak <em>Midiboard</em>'u etkinleştir. Telefonun Bluetooth
+      adını seçme; DAW onu ya hiç listelemez ya da açamaz.
+      <ul>
+        <li><b>Gig Performer</b>: Options → MIDI Ports'ta portu giriş olarak işaretle, sonra widget'ları her zamanki gibi MIDI learn ile eşle.</li>
+        <li><b>Ableton Live</b>: Settings → Link, Tempo &amp; MIDI'de portun <em>Track</em> ayarını (eşleme yapacaksan <em>Remote</em>'u da) On yap.</li>
+        <li><b>FL Studio</b>: Options → MIDI settings'te Input listesinden portu etkinleştir.</li>
+        <li><b>Reaper</b>: Preferences → Audio → MIDI Inputs'ta portu etkinleştir.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>Hiçbir şey gelmiyorsa ne yapmalı?</h2>
+  <ul>
+    <li><b>Telefon listede yok.</b> Önce Midiboard'un Bluetooth ekranı açıkken telefonu eşleştir (2. adım), sonra
+      Midiboard Bridge'de <b>Yenile</b>'ye bas.</li>
+    <li><b><em>Bağlanıyor...</em> yazısında takılı kalıyor.</b> Midiboard'u Bluetooth ekranında tut. Windows bazen
+      birkaç deneme ister, Midiboard Bridge da denemeyi bırakmaz. Bluetooth MIDI servisi bulunmadığını söylüyorsa
+      yanlış cihazı seçmişsindir.</li>
+    <li><b><em>Bu port henüz yok</em> diyor.</b> loopMIDI'yi kur, sonra <b>Port oluştur</b>'a bas.</li>
+    <li><b>Bridge bağlı ama DAW hiçbir şey göstermiyor.</b> DAW yanlış portu dinliyor. Midiboard Bridge'in gösterdiği
+      port adının aynısını seç ve DAW'ı port oluştuktan <em>sonra</em> açtığından emin ol (çoğu DAW portları yalnızca
+      açılışta tarar).</li>
+    <li><b>Çalışıyordu, sonra sustu.</b> Uykuya geçen bir PC Bluetooth bağlantısını düşürür. Midiboard Bridge
+      kendiliğinden yeniden bağlanır. Telefonun kendini hâlâ bağlı sayıp saymadığını Midiboard'daki bağlantı ışığından
+      görebilirsin.</li>
+    <li><b>Bir nota asılı kaldı.</b> Midiboard'un Panic düğmesi her kanala All Notes Off gönderir.</li>
+  </ul>
+
+  <h2>Yeni Windows 11 sürümleri</h2>
+  <p>
+    Microsoft, Windows 11'e kendi sanal portları da olan yerleşik bir MIDI desteği getiriyor (Windows MIDI
+    Services). Midiboard Bridge port için şimdilik loopMIDI kullanıyor, bu yüzden loopMIDI'yi her durumda kur.
+    Yukarıdaki kurulum hem Windows 10'da hem Windows 11'de çalışır.
+  </p>
+
+  <h2>Bluetooth kullanmak istemiyor musun?</h2>
+  <p>
+    Midiboard, Wi-Fi üzerinden bir RTP-MIDI oturumu olarak da bağlanabilir. Ayrıntısı
+    <a href="support.html#wifi">Destek → Bluetooth yerine Wi-Fi ile bağlantı</a> bölümünde. Sahnede genellikle
+    Bluetooth daha basittir, çünkü bağımlı olacağın bir ağ yoktur.
+  </p>
+
+  <p class="cta"><a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6801598625?pt=129311175&amp;ct=windows-guide-tr&amp;mt=8">Midiboard'u App Store'dan indir</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Midiboard · Safa Bulat'ın uygulaması</span>
+    <nav>
+      <a href="./">Ana sayfa</a>
+      <a href="support.html">Destek</a>
+      <a href="privacy.html">Gizlilik</a>
+    </nav>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>

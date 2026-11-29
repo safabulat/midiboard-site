@@ -7,6 +7,11 @@
 <title>Midiboard — support</title>
 <meta name="description" content="Help with connecting Midiboard to Windows, macOS or an iPad, and how to get in touch.">
 <link rel="canonical" href="https://midiboard.bulatapps.com/support.html">
+<link rel="alternate" hreflang="en" href="https://midiboard.bulatapps.com/support.html">
+<link rel="alternate" hreflang="tr" href="https://midiboard.bulatapps.com/tr/support.html">
+<link rel="alternate" hreflang="x-default" href="https://midiboard.bulatapps.com/support.html">
+<!-- A Turkish browser goes to the Turkish page on its first visit; a choice made with the language link (localStorage.lang) or a click from inside this site wins. -->
+<script>try{if(!localStorage.getItem('lang')&&/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')&&document.referrer.indexOf('midiboard.bulatapps.com')<0)location.replace('/tr/support.html'+location.hash)}catch(e){}</script>
 <meta name="apple-itunes-app" content="app-id=6801598625">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="img/appicon.svg">
@@ -27,6 +32,7 @@
     <nav>
       <a href="index.html">Home</a>
       <a href="privacy.html">Privacy</a>
+      <a class="lang" href="tr/support.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a>
       <a class="hub" href="https://bulatapps.com/">bulatapps.com</a>
     </nav>
   </div>
@@ -63,7 +69,7 @@
     press Connect. It then behaves like any other MIDI source.
   </p>
 
-  <h2>Connecting over Wi-Fi instead of Bluetooth</h2>
+  <h2 id="wifi">Connecting over Wi-Fi instead of Bluetooth</h2>
   <p>
     Midiboard can offer an <b>RTP-MIDI</b> session on your network rather than a Bluetooth link. Nothing
     is paired: the phone offers the session and the computer joins it, so the connection is always made
@@ -151,5 +157,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
 </body>
 </html>

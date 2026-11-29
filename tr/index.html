@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page ships its own light and dark designs; stop extensions from re-inventing them. -->
+<meta name="darkreader-lock">
+<title>Midiboard — istediğin MIDI kontrolcü, artık telefonunda</title>
+<meta name="description" content="iPhone'unu ya da iPad'ini yerleşimini kendin kurduğun bir MIDI kontrolcüye çevir. Pad, klavye, fader ve step sequencer; Bluetooth ya da Wi-Fi üzerinden, her DAW için.">
+<meta property="og:title" content="Midiboard — istediğin MIDI kontrolcü, artık telefonunda">
+<meta property="og:description" content="Kontrol yüzeyini sen kur. iPhone'dan Bluetooth ya da Wi-Fi üzerinden MIDI, ve yolundan çekilen bir düzen editörü.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://midiboard.bulatapps.com/tr/">
+<meta property="og:site_name" content="Midiboard">
+<meta property="og:image" content="https://midiboard.bulatapps.com/img/surface.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="736">
+<meta property="og:image:alt" content="Telefonda bir Midiboard sayfası: step sequencer, pad bankası, footswitch'ler, akor tuşları, bend fader'ı ve bir knob.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://midiboard.bulatapps.com/tr/">
+<link rel="alternate" hreflang="en" href="https://midiboard.bulatapps.com/">
+<link rel="alternate" hreflang="tr" href="https://midiboard.bulatapps.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://midiboard.bulatapps.com/">
+<!-- Safari on iOS: shows the App Store banner on top of the page, with Open/View. -->
+<meta name="apple-itunes-app" content="app-id=6801598625">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Midiboard",
+  "inLanguage": "tr",
+  "applicationCategory": "MusicApplication",
+  "operatingSystem": "iOS 17.0 ya da üstü",
+  "description": "Yerleşimini kendin kurduğun bir iPhone MIDI kontrolcüsü: pad, klavye, akor, XY, wheel ve fader; Bluetooth LE MIDI ya da Wi-Fi üzerinden.",
+  "url": "https://midiboard.bulatapps.com/tr/",
+  "downloadUrl": "https://apps.apple.com/app/id6801598625",
+  "image": "https://midiboard.bulatapps.com/img/surface.jpg",
+  "author": {"@type": "Person", "name": "Safa Bulat"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/svg+xml" href="../img/appicon.svg">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="./">
+      <!-- Four pads, one per colour the editor assigns. Same mark as the app icon. -->
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="8"  y="8"  width="38" height="38" rx="10" fill="#e14cc4"/>
+        <rect x="54" y="8"  width="38" height="38" rx="10" fill="#f0a02c"/>
+        <rect x="8"  y="54" width="38" height="38" rx="10" fill="#33bff0"/>
+        <rect x="54" y="54" width="38" height="38" rx="10" fill="#2fdd9b"/>
+      </svg>
+      Midiboard
+    </a>
+    <nav>
+      <a href="#build">Kur</a>
+      <a href="#play">Çal</a>
+      <a href="#rig">Bağlan</a>
+      <a href="support.html">Destek</a>
+      <a class="lang" href="../" hreflang="en" lang="en" data-lang="en">English</a>
+      <a class="hub" href="https://bulatapps.com/tr/">bulatapps.com</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>İstediğin MIDI kontrolcü, artık <em>telefonunda</em>.</h1>
+  <p class="lede">
+    Midiboard, iPhone'u yerleşimini senin belirlediğin bir MIDI kontrolcüye çevirir. Pad, klavye, akor,
+    wheel, XY pad ve fader'ları kendi kurduğun ekranlara dizersin; set ortasında bu ekranlar arasında
+    tek dokunuşla geçersin. Başka telefon kontrolcüleri sana başkasının tasarladığı bir yüzey verir.
+    Midiboard ise boş bir grid verir, yüzeyi sen kurarsın.
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6801598625?pt=129311175&amp;ct=site-tr&amp;mt=8">App Store'dan indir</a>
+    <a class="btn btn-ghost" href="#rig">Nasıl bağlandığını gör</a>
+  </div>
+  <p class="cta-note">iPhone · yatay · Bluetooth LE MIDI ya da Wi-Fi · kablo yok, dongle yok, hesap yok</p>
+
+  <figure class="shot">
+    <img src="../img/surface.jpg" width="1600" height="736" alt="Telefonda “You build the surface” başlıklı bir Midiboard sayfası: step sequencer, bir tona ayarlı pad bankası, Clean, Rhythm ve Lead adlı üç footswitch, akor tuşları, bend fader'ı ve +17 gösteren bir balans knob'u.">
+    <figcaption>Tek bir sayfa. Üzerindeki her şey elle yerleştirildi ve hiçbiri orada olmak zorunda değildi.</figcaption>
+  </figure>
+</div>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Yüzeyi sen kurarsın.</h2>
+    <p>
+      Grid'e bir widget bırak, elinin gittiği yere sürükle, parmağının gerçekten yetiştiği boyuta getir.
+      Ekranı kaydet, sonrakini kur. Bir set birkaç ekrandan ibarettir ve aralarında tek dokunuşla
+      geçersin. Şarkı çalarken menü menü dolaşman gerekmez.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot"></span>Pad grid'ler</h3>
+        <p>
+          İstediğin boyutta. Satırlar kromatik ilerleyebilir; dörtlü, beşli, üçlü ya da oktav
+          aralıklarla da dizilebilir. Dörtlü akortlu bir grid'de bir akor şekli, onu nereye kaydırırsan
+          kaydır aynı kalır.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot a"></span>Klavyeler</h3>
+        <p>
+          İstediğin genişlikte, istediğin notadan başlayan bir klavye. Tuşlar arasında kaydırarak
+          glissando yaparsın. Transpoze ettiğinde siyah ve beyaz tuşların düzeni yerinde kalır, tıpkı
+          donanım klavyelerde olduğu gibi.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot m"></span>Akor tuşları</h3>
+        <p>
+          Notaları kendin yazarsın. C, E, G♯, D da bir minör üçlü kadar geçerli bir akordur. Transpoze
+          edince bütün voicing onunla birlikte kayar. Bir tuşa atanmaya değer akorlar çoğu zaman adı
+          olmayanlardır.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot g"></span>Wheel, fader ve XY</h3>
+        <p>
+          Klavyenin yanındakilere benzeyen pitch ve mod wheel'ler, 270°'lik arc'lar, sonsuz dönen
+          rotary'ler, fader'lar ve iki eksenli pad'ler. İstersen bıraktığında ortaya döner, istersen
+          bıraktığın yerde kalır.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot a"></span>Footswitch bankları</h3>
+        <p>
+          Aynı kanalda, sırayla numaralanmış bir dizi anahtar; her an yalnızca birinin lambası yanar.
+          Birine bastığında öncekinin lambası söner. Böylece bir bakışta az önce neye bastığını değil,
+          hangi preset'te olduğunu görürsün.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gruba göre transpoze</h3>
+        <p>
+          Bir widget'ı bir gruba bağla ve o gruba kendi −/+ kontrolünü ver. Aynı sayfadaki bass bankı
+          ile lead klavyesi birbirinden bağımsız kayar ve tek dokunuş ikisinden birini sıfıra döndürür.
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="dot a"></span>Ton ve gam</h3>
+        <p>
+          Tonu her widget için ayrı belirlersin. Ton dışındaki notalar ya sönükleşip etiketlerini
+          kaybeder (hâlâ çalınırlar ama artık göze batmazlar) ya da tondaki en yakın notaya otururlar.
+          İkinci durumda yanlış nota basmak mümkün değildir.
+        </p>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <img src="../img/editor.jpg" width="1600" height="736" alt="“Drag. Size. Save.” başlıklı Midiboard düzen editörü: boyutlandırma tutamaçlarıyla seçili bir klavye, üstünde ring'ler ve bir XY pad, sağda açık duran ayar paneli ve paneldeki Widget ile Keyboard bölümleri, en pes nota ve tuş sayısı.">
+      <figcaption>Editör. Bir köşesinden tut ve elinin gerçekten yetiştiği boyuta kadar çek.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <h2>Sonra aradan çekilir.</h2>
+    <p>
+      Bir kontrolcünün değeri, şarkının ortasında başına açmadığı dertlerle ölçülür. Buradaki emeğin
+      çoğu, işlerin ters gidebileceği anlara harcandı.
+    </p>
+
+    <ul class="plain">
+      <li><b>Bağlantı varsayılmaz, izlenir.</b> Uykuya geçen bir laptop ya da menzilin dışına çıkmak kırmızı bir ışık ve otomatik yeniden bağlanma olarak görünür. Yeşil ışık yanarken ses gelmemesi gibi bir durum yaşanmaz.</li>
+      <li><b>Notalar asılı kalmaz.</b> Bir pad basılıyken transpoze ettiğinde, ayarların şu an gösterdiği nota değil, gerçekten çalınan nota bırakılır. Panic, karşı tarafa bir şey söylemeden önce uygulamanın kendi durumunu temizler.</li>
+      <li><b>Yukarı kaydırma şeridinde çalınacak bir şey yok.</b> Orada bir pad olsaydı, basılı tutulan pes bir nota ana ekran çubuğunu yakar, kayan bir parmak da ekranı Siri'ye kaptırabilirdi. O yüzden orası boş bırakıldı.</li>
+      <li><b>MIDI learn sırasında geri kalan her şey susar.</b> Karşı taraf ilk gelen mesaja bağlanır. Bu yüzden learn sürerken başka hiçbir mesajın gelmesine izin verilmez.</li>
+      <li><b>Titreşim kontrol başına ayarlanır.</b> Cam ekran hiçbir şey hissettirmez ve Bluetooth'un gidip gelme süresi fark edilecek kadar uzundur. Bu yüzden her widget'a ayrı ayarlanan, telefon askıdayken bile hissedilen bir dokunuş titreşimi var.</li>
+      <li><b>Düzenin güncellemelerden sağ çıkar.</b> Bir widget'a eklenen her yeni ayar, o ayar yokken kaydedilmiş düzenlere de yüklenir. Kurduğun hiçbir şeyin yerini bir varsayılan almaz.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="keys-shot" class="quiet">
+  <div class="wrap">
+    <figure class="shot">
+      <img src="../img/pads.jpg" width="1600" height="736" alt="“Home. Studio. Stage.” başlıklı bir Midiboard çalma sayfası: üst şeritte bu üç sayfa, dört ring, dört footswitch, bir sıra akor tuşu ve açık renkli nota pad'lerinden oluşan bir bank.">
+      <figcaption>Üç sayfa, aralarında tek dokunuş. Kimse sayfalarına Sayfa 1, Sayfa 2, Sayfa 3 demeyecek.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../img/keys.jpg" width="1600" height="736" alt="“Everything you’d reach for” başlıklı Widget ekle paleti: pad grid, klavye, akor, sequencer, button, fader, bend wheel, arc, rotary, XY pad, footswitch ve transpose.">
+      <figcaption>Aklına gelebilecek her kontrol türü burada. Birini grid'e bırak, nereye koyacağın sana kalmış.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="rig">
+  <div class="wrap">
+    <h2>Ne çalıyorsan ona bağlanır.</h2>
+    <p>
+      İki yol var, rig'inde hangisi varsa onu seçersin. <b>Bluetooth LE MIDI</b> ile Midiboard kendini
+      senin seçtiğin bir adla duyurur; listede "iPhone" olarak değil, <em>Midiboard</em> olarak görünür.
+      <b>Wi-Fi</b> ile bilgisayarının katıldığı bir RTP-MIDI oturumu açar. İki durumda da bundan sonrası
+      sıradan bir MIDI kaynağıdır.
+    </p>
+
+    <div class="chain">
+      <span class="node us">Midiboard</span>
+      <span class="arrow">→ Bluetooth LE ya da Wi-Fi →</span>
+      <span class="node">bilgisayarın</span>
+      <span class="arrow">→</span>
+      <span class="node">herhangi bir MIDI yazılımı</span>
+    </div>
+
+    <ul class="plain">
+      <li><b>Windows'ta Bluetooth ile</b>: telefonu Bluetooth ayarlarından eşleştir. Windows, Bluetooth MIDI'yi uygulamalara kendiliğinden aktarmaz; bu yüzden ücretsiz Midiboard Bridge ve sanal bir MIDI portu (loopMIDI) gerekir. Ondan sonra telefon her yazılımda sıradan bir MIDI girişidir. <a href="windows.html">Windows rehberi</a> bunu adım adım anlatıyor.</li>
+      <li><b>Windows'ta Wi-Fi ile</b>: rtpMIDI'yi kur, bir oturumu etkinleştir ve dizinden bu telefona bağlan. rtpMIDI telefonu Bonjour üzerinden bulur, yani <b>Bonjour'un çalışıyor olması ve ikisinin de güvenlik duvarında izni olması gerekir</b>. Bu olmazsa dizin hiçbir uyarı vermeden boş kalır.</li>
+      <li><b>macOS'te</b> Bluetooth için Audio MIDI Setup → MIDI Studio → Bluetooth yolunu izleyip bağlanman yeterli. Wi-Fi için aynı penceredeki <b>Configure Network Driver</b>'ı aç, bir oturum ekle, <b>Enabled</b>'ı aç ve Directory'de telefona bağlan. İki yolda da köprü gerekmez.</li>
+      <li><b>iPad</b>, Bluetooth MIDI kabul eden her uygulamaya doğrudan bağlanır.</li>
+      <li><b>Telefonun kendisinde</b> Midiboard, aynı cihazdaki diğer uygulamalar için bir MIDI portu açabilir. Böylece GarageBand'i hiç bilgisayar olmadan çalabilirsin.</li>
+    </ul>
+
+    <figure class="shot">
+      <img src="../img/connect.jpg" width="1600" height="736" alt="“Straight into your rig” başlıklı iki telefon: arkada eksiksiz bir çalma sayfası, önde bağlantı ekranı. Bağlantı ekranında Bluetooth adı, bağlantıyı kesme düğmesi, yeşil bir Bağlandı satırı ve Windows, Mac, iPad ve iPhone ile bu cihazdaki bir uygulama için kurulum talimatları var.">
+      <figcaption>Uygulama bu ekranla açılır ve iki uçtan hangisinin hâlâ kurulmayı beklediğini söyler.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Midiboard · Safa Bulat'ın uygulaması</span>
+    <nav>
+      <a href="support.html">Destek</a>
+      <a href="privacy.html">Gizlilik</a>
+    </nav>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>

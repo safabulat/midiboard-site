@@ -84,7 +84,7 @@ header nav a { color: var(--ink-soft); }
 header nav a:hover { color: var(--ink); text-decoration: none; }
 
 /* ── hero ───────────────────────────────────────────────────────────────── */
-.hero { padding: 80px 0 56px; text-align: center; }
+.hero { padding-top: 80px; padding-bottom: 56px; text-align: center; }
 .hero h1 {
     margin: 0 auto 18px;
     max-width: 16ch;
@@ -212,7 +212,8 @@ footer nav { margin-left: auto; display: flex; gap: 20px; }
 footer a { color: var(--ink-soft); }
 
 /* ── support / privacy pages ────────────────────────────────────────────── */
-.doc { padding: 56px 0 30px; }
+/* Top and bottom only: the shorthand used to zero .wrap's side gutter, so the text ran to the screen edge. */
+.doc { padding-top: 56px; padding-bottom: 30px; }
 .doc h1 { font-size: clamp(28px, 4.6vw, 40px); letter-spacing: -0.03em; margin: 0 0 10px; }
 .doc h2 { font-size: 20px; margin: 38px 0 10px; }
 .doc p, .doc li { color: var(--ink-soft); max-width: 72ch; }
@@ -228,4 +229,13 @@ header nav a.hub { padding-left: 18px; border-left: 1px solid rgba(127,127,127,.
     header nav { gap: 14px; }
     header nav a[href^="#"] { display: none; }
     header nav a.hub { padding-left: 14px; }
+}
+
+/* The language link (Türkçe / English). Sits just before bulatapps.com and, like it, stays on a phone. */
+header nav a.lang { color: var(--ink); font-weight: 600; }
+header nav a { white-space: nowrap; }
+/* A phone has no room for the page links beside the language and hub links; the wordmark and the
+   footer carry the same links. */
+@media (max-width: 480px) {
+    header nav a:not(.lang):not(.hub) { display: none; }
 }

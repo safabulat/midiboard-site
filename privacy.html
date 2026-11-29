@@ -7,6 +7,11 @@
 <title>Midiboard — privacy</title>
 <meta name="description" content="Midiboard collects nothing, sends nothing anywhere, and has no account.">
 <link rel="canonical" href="https://midiboard.bulatapps.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://midiboard.bulatapps.com/privacy.html">
+<link rel="alternate" hreflang="tr" href="https://midiboard.bulatapps.com/tr/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://midiboard.bulatapps.com/privacy.html">
+<!-- A Turkish browser goes to the Turkish page on its first visit; a choice made with the language link (localStorage.lang) or a click from inside this site wins. -->
+<script>try{if(!localStorage.getItem('lang')&&/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')&&document.referrer.indexOf('midiboard.bulatapps.com')<0)location.replace('/tr/privacy.html'+location.hash)}catch(e){}</script>
 <meta name="apple-itunes-app" content="app-id=6801598625">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="img/appicon.svg">
@@ -27,6 +32,7 @@
     <nav>
       <a href="index.html">Home</a>
       <a href="support.html">Support</a>
+      <a class="lang" href="tr/privacy.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a>
       <a class="hub" href="https://bulatapps.com/">bulatapps.com</a>
     </nav>
   </div>
@@ -98,5 +104,6 @@
   </div>
 </footer>
 
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
 </body>
 </html>

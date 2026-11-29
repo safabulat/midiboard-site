@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<title>Midiboard — destek</title>
+<meta name="description" content="Midiboard'u Windows'a, macOS'e ya da iPad'e bağlamak için yardım ve bize nasıl ulaşacağın.">
+<link rel="canonical" href="https://midiboard.bulatapps.com/tr/support.html">
+<link rel="alternate" hreflang="en" href="https://midiboard.bulatapps.com/support.html">
+<link rel="alternate" hreflang="tr" href="https://midiboard.bulatapps.com/tr/support.html">
+<link rel="alternate" hreflang="x-default" href="https://midiboard.bulatapps.com/support.html">
+<meta name="apple-itunes-app" content="app-id=6801598625">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/svg+xml" href="../img/appicon.svg">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="./">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="8"  y="8"  width="38" height="38" rx="10" fill="#e14cc4"/>
+        <rect x="54" y="8"  width="38" height="38" rx="10" fill="#f0a02c"/>
+        <rect x="8"  y="54" width="38" height="38" rx="10" fill="#33bff0"/>
+        <rect x="54" y="54" width="38" height="38" rx="10" fill="#2fdd9b"/>
+      </svg>
+      Midiboard
+    </a>
+    <nav>
+      <a href="./">Ana sayfa</a>
+      <a href="privacy.html">Gizlilik</a>
+      <a class="lang" href="../support.html" hreflang="en" lang="en" data-lang="en">English</a>
+      <a class="hub" href="https://bulatapps.com/tr/">bulatapps.com</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <h1>Destek</h1>
+  <p class="updated"><a href="mailto:support@bulatapps.com">support@bulatapps.com</a> adresine yaz. Gelen mailleri gerçek bir insan okuyor.</p>
+
+  <h2>Windows'ta bağlantı</h2>
+  <p>
+    Windows, Bluetooth MIDI'yi bir uygulamaya doğrudan aktarmaz; araya bir köprü girmesi gerekir. Bunun
+    için ücretsiz <a href="https://github.com/safabulat/midiboard-bridge/releases/latest" rel="noopener">Midiboard Bridge</a>'i
+    loopMIDI sanal portuyla birlikte kullan:
+  </p>
+  <ol>
+    <li>loopMIDI'yi kur. Midiboard'da <b>Bluetooth</b> bağlantı ekranını aç. Orada belirlediğin ad, PC'de göreceğin addır.</li>
+    <li>PC'de <b>Ayarlar → Bluetooth ve cihazlar → Cihaz ekle → Bluetooth</b> yolunu izle ve o adı seç.</li>
+    <li>Midiboard Bridge'i çalıştır, telefonu seç, önce <b>Port oluştur</b>'a, sonra <b>Bağlan</b>'a bas.</li>
+    <li>Hangi yazılımda çalıyorsan orada MIDI girişi olarak <b>Midiboard</b> portunu seç.</li>
+  </ol>
+  <p>
+    PC eşleşiyor ama hiçbir şey gelmiyorsa eksik adım neredeyse her zaman köprüdür. Windows ayarlarında
+    eşleştirmek cihazı tanıtır, sesini duyurmaz. Midiboard Bridge'i aç ve <b>Bağlan</b>'a bas.
+  </p>
+  <p>
+    <b>Adım adım anlatım, bu işi yapan iki ücretsiz araç (Midiboard Bridge ve loopMIDI) ve portun
+    Gig Performer, Ableton Live, FL Studio ve Reaper'da nereden seçildiği şu sayfada:
+    <a href="windows.html">Windows'ta Bluetooth MIDI</a>.</b>
+  </p>
+
+  <h2>macOS'te bağlantı</h2>
+  <p>
+    Köprü gerekmez. <b>Audio MIDI Setup → Window → Show MIDI Studio → Bluetooth</b> yolunu izle, listede
+    adı bul ve Connect'e bas. Bundan sonra diğer MIDI kaynakları gibi davranır.
+  </p>
+
+  <h2 id="wifi">Bluetooth yerine Wi-Fi ile bağlantı</h2>
+  <p>
+    Midiboard, Bluetooth bağlantısı yerine ağında bir <b>RTP-MIDI</b> oturumu da açabilir. Bu yolda
+    eşleştirme yoktur: telefon oturumu açar, bilgisayar ona katılır. Yani bağlantı her zaman bilgisayar
+    tarafından kurulur. Midiboard'da <b>Ayarlar → Bağlantı → Wi-Fi ile</b> bölümünden açılır.
+  </p>
+  <p>
+    ⚠️ Wi-Fi ve Bluetooth aynı anda açık olamaz. Ağ oturumu bir CoreMIDI istemcisine ihtiyaç duyar ve bu
+    istemciyi tutmak, bilgisayarın Bluetooth eşleşmesini tamamlamasını engeller. Bu yüzden Wi-Fi'ı açmak
+    Bluetooth yayınını durdurur, kapatmak da Bluetooth'u geri getirir.
+  </p>
+  <ol>
+    <li><b>Mac'te</b> kurulacak bir şey yok: <b>Audio MIDI Setup → Window → Show MIDI Studio → Configure
+      Network Driver</b>. <em>My Sessions</em> altına bir oturum ekle ve <b>Enabled</b>'ı işaretle. Bunu
+      yapmazsan alttaki liste hiçbir işe yaramaz ve çoğu kişi tam burada takılır. Sonra bu telefonu
+      <em>Directory</em> altında bul, <b>Connect</b>'e bas ve oturumu MIDI girişi olarak seç.</li>
+    <li><b>Windows'ta</b> <b>rtpMIDI</b>'yi kur; macOS'te yerleşik olan ağ MIDI desteğini Windows'a o
+      verir. Orada bir oturumu etkinleştir, dizinde bu telefonu bul ve bağlan.</li>
+  </ol>
+  <p>
+    <b>Windows'taki dizin boş kalıyorsa sebep neredeyse her zaman Bonjour'dur.</b> rtpMIDI cihazları
+    Apple'ın Bonjour servisiyle bulur ve servis yoksa hiçbir şey söylemez: hata yok, uyarı yok, yalnızca
+    boş bir liste. Bonjour servisinin kurulu ve çalışır durumda olduğundan emin ol, Windows Güvenlik
+    Duvarı'nda da <b>hem rtpMIDI'ye hem Bonjour'a</b> ayrı ayrı izin ver. Tek bir izin yetmez.
+  </p>
+  <p>
+    Telefon, Midiboard'da belirlediğin Bluetooth adıyla değil, cihazın kendi adıyla görünür (iOS'ta
+    <b>Ayarlar → Genel → Hakkında → Ad</b>). Wi-Fi'a geçtiğinde yazılımının çaldığı port da
+    <em>oturumun</em> portudur. Daha önce eşleşmiş bir Mac listede eski bir <em>Midiboard Bluetooth</em>
+    girişi tutar; onu seçersen hiçbir açıklama olmadan ses gelmez.
+  </p>
+
+  <h2>iPad'de bağlantı</h2>
+  <p>
+    Çoğu iPad müzik uygulamasının kendi Bluetooth MIDI paneli vardır; onu açıp bağlan. Apple'ın standart
+    penceresini kullanan uygulamalar Midiboard'u adıyla listeler.
+  </p>
+
+  <h2>Uygulama bağlantının koptuğunu söylüyor</h2>
+  <p>
+    Bu mesaj, uygulamanın artık hiçbir şey kabul etmeyen bir bağlantıyı hâlâ tuttuğu anlamına gelir.
+    Çoğunlukla uykuya geçen bir laptop ya da menzilin dışına çıkmak yüzünden olur. Midiboard bu
+    bağlantıyı bırakır ve kendiliğinden yeniden yayına başlar; <b>Yeniden dene</b> bunu hemen yaptırır.
+    Karşıdaki bilgisayar uykuya geçtiyse onu uyandır ve kendi tarafından yeniden bağlan.
+  </p>
+
+  <h2>Bir nota asılı kaldı</h2>
+  <p>
+    Kontrol şeridindeki <b>Panic</b>'e bas. Panic önce uygulamanın kendi nota durumunu temizler, sonra
+    karşı tarafa her şeyi susturmasını söyler. Sıra bilerek böyle: tersi yapılırsa mono bir widget,
+    parmağını kaldırdığın anda alttaki notayı iyi niyetle yeniden tetikler.
+  </p>
+
+  <h2>Host'um yanlış kontrolü öğrendi</h2>
+  <p>
+    Kontrolü elle oynatmak yerine widget'ın ayar panelindeki <b>Learn</b> düğmelerini kullan. Learn o tek
+    kontrolü tek başına gönderir ve süre boyunca uygulamanın göndereceği her şeyi susturur; böylece karşı
+    tarafın yakalayabileceği başka bir mesaj kalmaz. XY pad'de her eksen için ayrı bir düğme var. En çok
+    ihtiyaç duyulan yer de orası, çünkü pad'e dokunduğun an iki eksen birden hareket eder.
+  </p>
+
+  <h2>Sahnede ekranı kilitlemek</h2>
+  <p>
+    Ana ekran çubuğunun bulunduğu şeritte çalınacak hiçbir şey yok, bu yüzden alt kenara yanlışlıkla
+    sürtünmek artık onu ortaya çıkarmaz. Ama iOS, hiçbir uygulamanın yukarı kaydırma hareketini tamamen
+    kapatmasına izin vermez. Hiçbir şeyin ters gitmemesi gereken bir performans için
+    <b>Ayarlar → Erişilebilirlik → Yönlendirilmiş Erişim</b>'i kullan. Sistemin sunduğu tek gerçek kilit
+    budur.
+  </p>
+
+  <h2>Hata bildirmek</h2>
+  <p>
+    <a href="mailto:support@bulatapps.com">support@bulatapps.com</a> adresine yaz. En çok işe yarayan
+    bilgiler şunlar: iOS sürümün, zincirin öbür ucunda ne olduğu ve sorun çıktığında ne yaptığın.
+    "Bir pad basılıyken transpoze ederken oldu" demek, bir ekran görüntüsünden daha değerlidir.
+  </p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Midiboard · Safa Bulat'ın uygulaması</span>
+    <nav>
+      <a href="./">Ana sayfa</a>
+      <a href="privacy.html">Gizlilik</a>
+    </nav>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
+</body>
+</html>
